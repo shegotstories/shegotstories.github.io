@@ -33,13 +33,37 @@ a.card:nth-of-type(2){animation-delay:.08s}a.card:nth-of-type(3){animation-delay
 .story h3{color:var(--wine);font-size:17px}.story p{font-size:13.5px;margin:4px 0 12px;line-height:1.5}
 .story a{display:inline-block;background:var(--wine);color:#fff;text-decoration:none;padding:7px 16px;border-radius:99px;font-weight:600;font-size:14px}
 footer{margin-top:26px;font-size:12px;color:#a98d90;line-height:1.7}
+
+.chips{display:flex;gap:6px;justify-content:center;margin:10px 0 4px}.chips span{background:#fff;border:1.5px solid #f0c9bf;color:var(--wine);font-size:12.5px;padding:3px 11px;border-radius:99px;animation:bob 3s ease-in-out infinite}.chips span:nth-child(2){animation-delay:.4s}.chips span:nth-child(3){animation-delay:.8s}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.bubble{position:relative;background:#fff;border-radius:18px;padding:14px 16px;margin:16px 0 22px;text-align:left;font-size:14.5px;line-height:1.6;box-shadow:0 6px 18px rgba(92,22,38,.08);min-height:72px}
+.bubble:before{content:"";position:absolute;top:-9px;left:50%;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom-color:#fff}
+.bubble .cur{display:inline-block;width:2px;height:1em;background:var(--coral);vertical-align:-2px;animation:blink .8s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#2f9e5b;margin-top:6px}.live i{width:8px;height:8px;border-radius:50%;background:#2fc36b;animation:ping 1.4s infinite}@keyframes ping{0%{box-shadow:0 0 0 0 rgba(47,195,107,.6)}100%{box-shadow:0 0 0 8px rgba(47,195,107,0)}}
+.quiz{perspective:900px;margin:22px 0 10px;cursor:pointer;user-select:none}
+.qin{position:relative;height:170px;transition:transform .6s;transform-style:preserve-3d}.quiz.flip .qin{transform:rotateY(180deg)}
+.qf,.qb{position:absolute;inset:0;border-radius:20px;padding:18px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+.qf{background:linear-gradient(135deg,var(--wine),#8e2a3c);color:#fff}.qf small{opacity:.75;font-size:12px}.qf b{font-size:19px;margin:6px 0}.qf em{font-style:normal;font-size:12.5px;opacity:.85}
+.qb{background:#fff;border:2px solid var(--coral);transform:rotateY(180deg);text-align:left}.qb .ans{font-weight:700;font-size:20px}.qb p{font-size:13.5px;margin:4px 0 8px}.qb a{color:var(--coral);font-weight:600;font-size:13.5px;text-decoration:none}
+.qbtns{display:flex;gap:8px;justify-content:center;margin-top:8px}.qbtns button{font:600 13.5px Kanit;border:0;border-radius:99px;padding:7px 14px;cursor:pointer;background:#fff;color:var(--wine);box-shadow:0 3px 0 #f0dcd4}.qbtns button:active{transform:translateY(2px);box-shadow:none}
+.score{font-size:12.5px;color:#a98d90;margin-top:6px}
+.reel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 -20px;padding-left:20px}.reel::-webkit-scrollbar{display:none}
+.reel a{flex:none;width:128px;scroll-snap-align:start;text-decoration:none;color:var(--ink);text-align:left}
+.reel .th{width:128px;height:190px;border-radius:14px;background:#ddd center/cover;position:relative;box-shadow:0 6px 14px rgba(92,22,38,.18);overflow:hidden}
+.reel .th:after{content:"▶";position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--coral);display:grid;place-items:center;font-size:12px}
+.reel span{display:block;font-size:12.5px;line-height:1.35;margin-top:6px}
+.share{margin-top:14px;font:600 14px Kanit;border:2px solid var(--wine);background:transparent;color:var(--wine);border-radius:99px;padding:8px 18px;cursor:pointer}
+.spark{position:fixed;pointer-events:none;z-index:9;font-size:16px;animation:sp .8s ease-out forwards}@keyframes sp{to{transform:translate(var(--x),var(--y)) scale(.3) rotate(160deg);opacity:0}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--wine);color:#fff;padding:9px 18px;border-radius:99px;font-size:14px;transition:.3s;z-index:10}.toast.on{transform:translate(-50%,0)}
 </style></head><body>
 <div class="bg"><span></span><span></span><span></span></div>
 <main>
 <img class="logo" src="logo.jpg" alt="เธอมีเรื่อง[เล่า]">
 <h1>เธอมีเรื่อง<b>[เล่า]</b></h1>
 <div class="handle">@she.got.stories</div>
-<p class="tag">เรื่องเล่าสั้นๆ ที่คุณไม่เคยรู้<br>เรื่องจริง ปริศนา ความเชื่อผิดๆ ลงใหม่ทุกวัน</p>
+<div class="chips"><span>📜 ตำนาน</span><span>🔍 ปริศนา</span><span>🔥 ข่าวไวรัล</span></div>
+<div class="live"><i></i> ตอนใหม่ทุกวัน จบใน 1 นาที</div>
+<div class="bubble" id="bub"></div>
 <div class="sec">ติดตามเธอมีเรื่องเล่า <small>3 ช่องทาง</small></div>
 <a class="card" href="https://www.youtube.com/@she.got.stories?sub_confirmation=1" target="_blank" rel="noopener">
  <div class="ic" style="background:#ff0000"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/></svg></div>
@@ -50,8 +74,37 @@ footer{margin-top:26px;font-size:12px;color:#a98d90;line-height:1.7}
 <a class="card" href="https://www.facebook.com/profile.php?id=61596102344083" target="_blank" rel="noopener">
  <div class="ic" style="background:#1877f2"><svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></div>
  <div class="t"><small>เพจ Facebook</small><span>She.Got.Stories</span></div><div class="btn">+ ติดตาม</div></a>
+<div class="sec">ห๊ะ จริงเหรอ? 🤔 <small>แตะการ์ดเพื่อเฉลย</small></div>
+<div class="quiz" id="quiz"><div class="qin"><div class="qf"><small id="qn"></small><b id="qq"></b><em>คิดว่าจริงหรือไม่จริง? แตะเลย 👆</em></div>
+<div class="qb"><div class="ans" id="qa"></div><p id="qe"></p><a id="ql" target="_blank" rel="noopener">▶ ดูคลิปเต็ม</a></div></div></div>
+<div class="qbtns"><button data-g="1">✅ จริง</button><button data-g="0">❌ ไม่จริง</button><button id="qnext">🎲 ข้อต่อไป</button></div>
+<div class="score" id="score"></div>
+<div class="sec" style="margin-top:24px">ตอนล่าสุด 🎬 <small>ปัดดูได้ →</small></div>
+<div class="reel" id="reel"></div>
 <div class="story"><h3>📮 มีเรื่องอยากให้เล่าไหม?</h3>
 <p>ทักมาที่เพจได้เลย เรื่องแปลก เรื่องจริง หรือความเชื่อที่อยากรู้ว่าจริงไหม เรื่องที่ใช่อาจได้ไปอยู่ในคลิปตอนต่อไป</p>
 <a href="https://m.me/61596102344083" target="_blank" rel="noopener">ส่งเรื่องเล่า</a></div>
+<button class="share" id="share">🔗 แชร์หน้านี้ให้เพื่อน</button>
 <footer>ติดต่องาน รีวิว สปอนเซอร์ ทักแชทเพจ<br>© 2026 เธอมีเรื่อง[เล่า] · She.Got.Stories</footer>
-</main></body></html>
+</main><div class="toast" id="toast"></div>
+<script>
+const $=q=>document.querySelector(q);
+const bio="สวัสดี ฉันคือ \"เธอ\" 🎧 ชอบเล่าเรื่องจริงที่ทำให้คนทั้งโลกหยุดดู ทุกเรื่องมีจุดที่ต้องร้อง \"ห๊ะ จริงเหรอ\" แล้วฉันจะพาไปดูให้จบในไม่ถึงหนึ่งนาที ✨";
+let i=0;const b=$('#bub');(function ty(){b.innerHTML=[...bio].slice(0,i).join('')+'<span class="cur"></span>';if(i++<[...bio].length)setTimeout(ty,38)})();
+const V=[["Rmnx9wq9y1I","ปุ่มปิดประตูลิฟต์ กดไปก็ไม่ช่วย!? 🛗","ปุ่มปิดประตูลิฟต์หลายตัว กดไปก็ไม่ได้ทำอะไรเลย",1,"จริง! ลิฟต์ในอเมริกาหลายตัวปิดปุ่มนี้ไว้ ให้ใช้ได้เฉพาะเจ้าหน้าที่ดับเพลิง"],
+["dLGXX576bCE","ชาร์จมือถือทิ้งข้ามคืน แบตพังจริงไหม!? 🔋","ชาร์จมือถือทิ้งไว้ทั้งคืน ทำให้แบตพัง",0,"ไม่จริง! มือถือสมัยนี้มีชิปตัดไฟเมื่อเต็ม 100% แล้ว"],
+["Lhnqgw39ipc","ปัดปิดแอปทิ้ง ไม่ได้ช่วยประหยัดแบต!? 📱","ปัดปิดแอปทิ้งบ่อยๆ ช่วยประหยัดแบต",0,"ไม่จริง! เปิดแอปใหม่ทุกครั้งกินแบตมากกว่าปล่อยไว้ในพื้นหลัง"],
+["M1MWmZGzpfI","มือถือตกน้ำ แช่ข้าวสารช่วยได้จริงไหม!? 🍚","มือถือตกน้ำ ให้แช่ข้าวสารไว้",0,"ไม่จริง! ข้าวสารดูดความชื้นได้น้อย แถมฝุ่นแป้งอาจเข้าไปอุดพอร์ต"]];
+$('#reel').innerHTML=V.map(v=>`<a href="https://www.youtube.com/shorts/${v[0]}" target="_blank" rel="noopener"><div class="th" style="background-image:url(https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg)"></div><span>${v[1]}</span></a>`).join('');
+let k=Math.floor(Math.random()*V.length),ok=0,n=0,done=false;
+function show(){const v=V[k];done=false;$('#quiz').classList.remove('flip');$('#qn').textContent='ข้อ '+(k+1)+'/'+V.length;$('#qq').textContent=v[2];setTimeout(()=>{$('#qa').textContent=v[3]?'✅ จริง!':'❌ ไม่จริง!';$('#qa').style.color=v[3]?'#2f9e5b':'#ec5a4f';$('#qe').textContent=v[4].replace(/^[^!]*! /,'');$('#ql').href='https://www.youtube.com/shorts/'+v[0]},300)}
+function reveal(g,e){if(done)return;done=true;$('#quiz').classList.add('flip');if(g!==undefined){n++;if(+g===V[k][3]){ok++;burst(e,'🎉');toast('เก่งมาก! ตอบถูก 🎉')}else toast('เกือบแล้ว! ดูเฉลยเลย 👀');$('#score').textContent=`ตอบถูก ${ok}/${n} ข้อ`}}
+$('#quiz').onclick=e=>{done?$('#quiz').classList.toggle('flip'):reveal(undefined,e)};
+document.querySelectorAll('[data-g]').forEach(x=>x.onclick=e=>reveal(x.dataset.g,e));
+$('#qnext').onclick=()=>{k=(k+1)%V.length;show()};show();
+function burst(e,c){const x=e.clientX||innerWidth/2,y=e.clientY||innerHeight/2;for(let j=0;j<10;j++){const s=document.createElement('div');s.className='spark';s.textContent=c||['✨','⭐','💖'][j%3];s.style.left=x+'px';s.style.top=y+'px';const a=Math.random()*6.28,r=40+Math.random()*50;s.style.setProperty('--x',Math.cos(a)*r+'px');s.style.setProperty('--y',Math.sin(a)*r+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),800)}}
+document.querySelectorAll('a.card').forEach(a=>a.addEventListener('click',e=>burst(e)));
+$('.logo').onclick=e=>burst(e,'🎧');
+function toast(t){const o=$('#toast');o.textContent=t;o.classList.add('on');clearTimeout(o.t);o.t=setTimeout(()=>o.classList.remove('on'),1800)}
+$('#share').onclick=async()=>{const d={title:'เธอมีเรื่อง[เล่า]',text:'เรื่องจริงที่ต้องร้อง ห๊ะ จริงเหรอ จบใน 1 นาที',url:location.origin};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);toast('คัดลอกลิงก์แล้ว 📋')}}catch(e){}};
+</script></body></html>
