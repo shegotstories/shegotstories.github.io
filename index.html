@@ -47,11 +47,6 @@ footer{margin-top:26px;font-size:12px;color:#a98d90;line-height:1.7}
 .qb{background:#fff;border:2px solid var(--coral);transform:rotateY(180deg);text-align:left}.qb .ans{font-weight:700;font-size:20px}.qb p{font-size:13.5px;margin:4px 0 8px}.qb a{color:var(--coral);font-weight:600;font-size:13.5px;text-decoration:none}
 .qbtns{display:flex;gap:8px;justify-content:center;margin-top:8px}.qbtns button{font:600 13.5px Kanit;border:0;border-radius:99px;padding:7px 14px;cursor:pointer;background:#fff;color:var(--wine);box-shadow:0 3px 0 #f0dcd4}.qbtns button:active{transform:translateY(2px);box-shadow:none}
 .score{font-size:12.5px;color:#a98d90;margin-top:6px}
-.reel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 -20px;padding-left:20px}.reel::-webkit-scrollbar{display:none}
-.reel a{flex:none;width:128px;scroll-snap-align:start;text-decoration:none;color:var(--ink);text-align:left}
-.reel .th{width:128px;height:190px;border-radius:14px;background:#ddd center/cover;position:relative;box-shadow:0 6px 14px rgba(92,22,38,.18);overflow:hidden}
-.reel .th:after{content:"▶";position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--coral);display:grid;place-items:center;font-size:12px}
-.reel span{display:block;font-size:12.5px;line-height:1.35;margin-top:6px}
 .share{margin-top:14px;font:600 14px Kanit;border:2px solid var(--wine);background:transparent;color:var(--wine);border-radius:99px;padding:8px 18px;cursor:pointer}
 .spark{position:fixed;pointer-events:none;z-index:9;font-size:16px;animation:sp .8s ease-out forwards}@keyframes sp{to{transform:translate(var(--x),var(--y)) scale(.3) rotate(160deg);opacity:0}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--wine);color:#fff;padding:9px 18px;border-radius:99px;font-size:14px;transition:.3s;z-index:10}.toast.on{transform:translate(-50%,0)}
@@ -79,8 +74,6 @@ footer{margin-top:26px;font-size:12px;color:#a98d90;line-height:1.7}
 <div class="qb"><div class="ans" id="qa"></div><p id="qe"></p><a id="ql" target="_blank" rel="noopener">▶ ดูคลิปเต็ม</a></div></div></div>
 <div class="qbtns"><button data-g="1">✅ จริง</button><button data-g="0">❌ ไม่จริง</button><button id="qnext">🎲 ข้อต่อไป</button></div>
 <div class="score" id="score"></div>
-<div class="sec" style="margin-top:24px">เรื่องล่าสุดของเธอ 🎬 <small>ปัดดู →</small></div>
-<div class="reel" id="reel"></div>
 <div class="story"><h3>📮 อยากให้ "เธอ" เล่าเรื่องไหน?</h3>
 <p>ตำนานที่เคยได้ยิน ข่าวที่ยังค้างคาใจ หรือความเชื่อที่อยากรู้ว่าจริงไหม ส่งมาได้เลย เรื่องของเธออาจได้เป็นตอนต่อไป</p>
 <a href="https://m.me/61596102344083" target="_blank" rel="noopener">💌 ส่งเรื่องให้เล่า</a></div>
@@ -97,7 +90,6 @@ const V=[["coUj6WqkwM4","ถุงขนม ทำไมลมเยอะกว
 ["mNM09SKmvbU","ลูกบอลสีส้มบนสายไฟ ไม่ได้มีไว้ถ่วงน้ำหนักนะ!","ลูกบอลสีส้มบนสายไฟ มีไว้ถ่วงสายไม่ให้แกว่ง",0,"ไม่จริง! มีไว้ให้นักบินเห็นสายไฟ จะได้ไม่บินชน"],
 ["EcgW54NG568","โต๊ะจิ๋วในกล่องพิซซ่า ไม่ได้มีไว้ให้ตุ๊กตานะ!","โต๊ะจิ๋วในกล่องพิซซ่า มีไว้กันฝากล่องยุบลงไปติดหน้าพิซซ่า",1,"จริง! ชื่อว่า Pizza Saver ค้ำฝากล่องไม่ให้แตะชีสร้อน ๆ"],
 ["Br7idZk3yIA","บนเครื่องบินห้ามสูบบุหรี่ แต่ทำไมห้องน้ำยังมีที่เขี่ยบุหรี่?","ห้องน้ำเครื่องบินยังมีที่เขี่ยบุหรี่ เพราะเป็นเครื่องรุ่นเก่า",0,"ไม่จริง! กฎยังบังคับให้มี เผื่อคนแอบสูบ จะได้ไม่ทิ้งก้นบุหรี่ลงถังขยะจนไฟไหม้"]];
-$('#reel').innerHTML=V.map(v=>`<a href="https://www.youtube.com/shorts/${v[0]}" target="_blank" rel="noopener"><div class="th" style="background-image:url(https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg)"></div><span>${v[1]}</span></a>`).join('');
 let k=Math.floor(Math.random()*V.length),ok=0,n=0,done=false;
 function show(){const v=V[k];done=false;$('#quiz').classList.remove('flip');$('#qn').textContent='ข้อ '+(k+1)+'/'+V.length;$('#qq').textContent=v[2];setTimeout(()=>{$('#qa').textContent=v[3]?'✅ จริง!':'❌ ไม่จริง!';$('#qa').style.color=v[3]?'#2f9e5b':'#ec5a4f';$('#qe').textContent=v[4].replace(/^[^!]*! /,'');$('#ql').href='https://www.youtube.com/shorts/'+v[0]},300)}
 function reveal(g,e){if(done)return;done=true;$('#quiz').classList.add('flip');if(g!==undefined){n++;if(+g===V[k][3]){ok++;burst(e,'🎉');toast('เก่งมาก! ตอบถูก 🎉')}else toast('เกือบแล้ว! ดูเฉลยเลย 👀');$('#score').textContent=`ตอบถูก ${ok}/${n} ข้อ`}}
